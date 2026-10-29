@@ -733,6 +733,12 @@ def cmd_publish(a):
                     "cdn_url0": cover_cdn_url, "cdn_235_1_url0": cover_cdn_url,
                     "cdn_1_1_url0": cover_cdn_url, "cdn_16_9_url0": cover_cdn_url,
                 })
+            # 合集：文末出「<合集名> · 目录 / 上一篇 / 下一篇」导航（格式同已发表文章的 appmsg_album_info）
+            if a.album_id:
+                album = {"id": a.album_id, "title": a.album_title, "album_id": int(a.album_id),
+                         "appmsg_album_infos": [], "tagSource": 0}
+                form["appmsg_album_info0"] = json.dumps({**album, "appmsg_album_infos": [album]},
+                                                        ensure_ascii=False)
             r2 = page.request.post(op_url, form=form,
                                    headers={"Referer": page.url, "X-Requested-With": "XMLHttpRequest"})
             try:
@@ -847,6 +853,8 @@ def main():
     pp.add_argument("--digest", default="")
     pp.add_argument("--author", default="")
     pp.add_argument("--source-url", default="")
+    pp.add_argument("--album-id", default="", help="加入的合集 ID（文章页 album_id）")
+    pp.add_argument("--album-title", default="")
     pp.set_defaults(func=cmd_publish)
 
     a = ap.parse_args()

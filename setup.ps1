@@ -566,13 +566,23 @@ if (Test-OpenClawSupport @('config') 'validate') {
     Add-Warning 'OpenClaw 配置校验' '当前 OpenClaw 不支持 config validate，已跳过整体校验'
 }
 Step '8/8' '启动并验证' '配置校验 · Gateway health'
-$gw = Invoke-NativeCapture 'powershell' @('-NoProfile','-ExecutionPolicy','Bypass','-File',
-    (Join-Path $Root 'scripts\gateway.ps1'), 'start')
-($gw.Output -split "`n") | Where-Object { $_ } | ForEach-Object { Write-Host $_ }
-# 降级而非中断：gateway 随时可以重启，没理由让一次十几分钟的安装在最后一步作废。
-if (-not $gw.Ok) {
-    Add-Warning 'Gateway' '启动失败' 'powershell -File scripts\gateway.ps1 start' 'high'
-}
+    # gateway.ps1 は常駐 gateway を起動する。Invoke-NativeCapture で捕捉すると、常駐プロセスが
+    # パイプの書込端を継承して Out-String が EOF を永遠に待つ（run #24 で 30 分ハング）。
+    # 出力は一時ファイルへ逃がし、プロセス句柄で待つ（Invoke-WithProgress と同じ）。上限 180 秒。
+    $gwLog = Join-Path ([System.IO.Path]::GetTempPath()) 'easel-gateway-start.log'
+    $gwProc = Start-Process 'powershell' -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File', (Join-Path $Root 'scripts\gateway.ps1'), 'start' -PassThru -NoNewWindow -RedirectStandardOutput $gwLog -RedirectStandardError "$gwLog.err"
+    $gwDeadline = (Get-Date).AddSeconds(180)
+    while (-not $gwProc.HasExited -and (Get-Date) -lt $gwDeadline) { Start-Sleep -Seconds 1 }
+    if (-not $gwProc.HasExited) {
+    Stop-Process -Id $gwProc.Id -Force -ErrorAction SilentlyContinue
+    Add-Warning 'Gateway' 'Gateway 起動確認がタイムアウト（180 秒）' "powershell -File scripts\gateway.ps1 start（ログ：$gwLog）" 'high'
+    } else {
+    $gwProc.Refresh()
+    Get-Content $gwLog, "$gwLog.err" -ErrorAction SilentlyContinue | Where-Object { $_ } | ForEach-Object { Write-Host $_ }
+    # 降级而非中断：gateway 随时可以重启，没理由让一次十几分钟的安装在最后一步作废。
+    if ($gwProc.ExitCode -ne 0) { Add-Warning 'Gateway' '启动失败' 'powershell -File scripts\gateway.ps1 start' 'high' }
+    Remove-Item $gwLog, "$gwLog.err" -Force -ErrorAction SilentlyContinue
+    }    
 }
 
 Show-Summary

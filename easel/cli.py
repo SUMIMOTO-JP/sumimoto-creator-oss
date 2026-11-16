@@ -225,7 +225,18 @@ def cmd_web(args) -> int:
     return result.returncode
 
 
+def _ensure_utf8_console() -> None:
+    """Reconfigure stdout and stderr to UTF-8 so Chinese output does not crash."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            if (getattr(stream, "encoding", "") or "").lower().replace("_", "-") == "utf-8":
+                continue
+            getattr(stream, "reconfigure")(encoding="utf-8", errors="backslashreplace")
+        except Exception:
+            continue
+
 def main(argv: list[str] | None = None) -> int:
+    _ensure_utf8_console()
     parser = argparse.ArgumentParser(
         prog="easel",
         description="Easel — 社媒内容工作流整合层 CLI",

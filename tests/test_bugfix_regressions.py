@@ -473,7 +473,7 @@ def test_video_pipeline_gates_empty_phase_fails_and_python_placeholder(monkeypat
     with pytest.raises(SystemExit) as exc:
         aggregate.main()
     assert exc.value.code == 0
-    assert sys.executable in calls[-1][-1]
+    assert sys.executable.replace("\\", "/") in calls[-1][-1].replace("\\", "/")
 
 
 def test_video_pipeline_stage_respects_empty_gate_failure(monkeypatch, tmp_path):
@@ -524,3 +524,21 @@ def test_audio_ops_loudnorm_restores_input_sample_rate(monkeypatch, tmp_path):
         input=str(inp), output=str(out), tier=3, model="model.rnnn", mix=1.0,
     ))
     assert any("arnndn" in part and "aresample=44100" in part for part in captured[-1])
+
+
+def test_doctor_header_prints_under_cp1252_stdout(monkeypatch):
+    """Doctor header must print under a cp1252 stdout (Windows console)."""
+    import io
+
+        cli = _load(
+    "easel_cli_utf8_fix",
+    Path(__file__).resolve().parents[1] / "easel" / "cli.py",
+    )
+    buf = io.BytesIO()
+    fake = io.TextIOWrapper(buf, encoding="cp1252", errors="strict")
+    monkeypatch.setattr(sys, "stdout", fake)
+    cli._ensure_utf8_console()
+assert fake.encoding == "utf-8"
+fake.write("Easel \u73af\u5883\u68c0\u67e5\n")
+fake.flush()
+assert buf.getvalue().decode("utf-8") == "Easel \u73af\u5883\u68c0\u67e5\n"

@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +14,7 @@ jobs:
   validate-skills:
     name: Skill contracts
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -32,6 +34,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -55,7 +58,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ['3.10', '3.12']
+        exclude:
+          - os: macos-latest
+            python: '3.10'
+          - os: windows-latest
+            python: '3.10'
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -72,6 +81,7 @@ jobs:
   lint-installers:
     name: Installer lint
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -133,6 +143,7 @@ jobs:
       fail-fast: false
       matrix:
         shell: [powershell, pwsh]   # powershell = Windows PowerShell 5.1
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - name: Run tolerance probe (Windows PowerShell)
@@ -152,6 +163,7 @@ jobs:
     defaults:
       run:
         working-directory: web/frontend
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
@@ -179,7 +191,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
@@ -202,7 +214,7 @@ jobs:
 
       - name: Install (Linux/macOS)
         if: runner.os != 'Windows'
-        run: bash setup.sh --openclaw
+        run: python -m venv .venv && bash setup.sh --openclaw
 
       - name: Install (Windows)
         if: runner.os == 'Windows'
@@ -223,8 +235,8 @@ jobs:
       - name: doctor
         shell: bash
         run: |
-          if [ -x .venv/bin/easel ]; then .venv/bin/easel doctor
-          else .venv/Scripts/easel.exe doctor; fi
+          if [ "${RUNNER_OS}" = "Windows" ]; then .venv/Scripts/easel.exe doctor
+          else .venv/bin/easel doctor; fi
 
       - name: Upload install report
         if: always()

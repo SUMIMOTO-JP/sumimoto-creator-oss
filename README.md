@@ -1,43 +1,17 @@
-<p align="left">
-  <img src="assets/readme/logos/zhejiang_university_horizontal_readme.png#gh-light-mode-only" width="106" align="middle" alt="Zhejiang University">
-  <img src="assets/readme/logos/zhejiang_university_horizontal_dark.png#gh-dark-mode-only" width="106" align="middle" alt="Zhejiang University">
-  &nbsp;&nbsp;&nbsp;
-  <img src="assets/readme/logos/peking_university_horizontal_red.png#gh-light-mode-only" width="98" align="middle" alt="Peking University">
-  <img src="assets/readme/logos/peking_university_horizontal_dark.png#gh-dark-mode-only" width="98" align="middle" alt="Peking University">
-</p>
-
-<p align="center">
-  <img src="assets/readme/brand.png#gh-light-mode-only" width="640" alt="Easel">
-  <img src="assets/readme/brand-dark.png#gh-dark-mode-only" width="640" alt="Easel">
-  <br>
-  <img src="assets/readme/logos/real_lab_horizontal_readme.png" width="74" alt="REAL Lab">&thinsp;&thinsp;<img src="assets/readme/logos/opendcai_lab_horizontal_readme.png#gh-light-mode-only" width="83" alt="OpenDCAI Lab"><img src="assets/readme/logos/opendcai_lab_horizontal_readme_dark.png#gh-dark-mode-only" width="83" alt="OpenDCAI Lab">
-</p>
+<h1 align="center">SUMIMOTO Creator</h1>
 
 <p align="center">
   <strong>简体中文</strong> · <a href="README_EN.md">English</a>
 </p>
 
 <p align="center">
-  你的私人、持续进化的社媒运营助手<br>
+  面向社交媒体创作者的内容工作台<br>
   从一个想法开始，完成发现、策划、创作、发布与复盘。
 </p>
 
-<p align="center">
-  <a href="https://zju-real.github.io/Easel/"><img src="https://img.shields.io/badge/Easel-Project_Page-F05A3C?style=flat-square&logo=googlechrome&logoColor=white" alt="Easel Project Page"></a>
-  <img src="https://img.shields.io/badge/OpenClaw-powered-111827?style=flat-square" alt="Powered by OpenClaw">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-  <a href="docs/skill-function-mapping.md"><img src="https://img.shields.io/badge/Skills-113-0F9D8A?style=flat-square" alt="113 Skills"></a>
-  <a href="https://github.com/ZJU-REAL/Easel/stargazers"><img src="https://img.shields.io/github/stars/ZJU-REAL/Easel?style=flat-square&color=F6C344" alt="GitHub Stars"></a>
-  <a href="https://github.com/ZJU-REAL/Easel/releases/latest"><img src="https://img.shields.io/github/v/release/ZJU-REAL/Easel?style=flat-square&color=0F9D8A&label=release" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2EA44F?style=flat-square" alt="License: Apache 2.0"></a>
-  <a href="assets/readme/wechat-group.png"><img src="https://img.shields.io/badge/微信群-加入交流-07C160?style=flat-square&logo=wechat&logoColor=white" alt="WeChat Group"></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/195527?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-195527" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/195527/daily?language=Python" alt="ZJU-REAL%2FEasel | Trendshift" width="250" height="55"/></a> <a href="https://trendshift.io/repositories/195527?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-195527" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/195527/weekly?language=Python" alt="ZJU-REAL%2FEasel | Trendshift" width="250" height="55"/></a>
-</p>
-
-![Easel 产品宣传海报](assets/readme/poster.png)
+> **关于本项目**：SUMIMOTO Creator 基于开源项目 [Easel](https://github.com/ZJU-REAL/Easel)（Apache-2.0，ZJU-REAL 等原作者）修改而来，修改内容见 [NOTICE](NOTICE)。
+> 本项目由 SUMIMOTO 独立维护，与 Easel 原作者及其所属机构没有隶属或背书关系。
+> 下文中的 “Easel” 指本项目沿用的引擎与命令行名称（`easel`）。
 
 ## 🎨 Easel 是什么
 
@@ -204,16 +178,16 @@ README 的品牌图、海报、案例图片和视频统一保存在 `assets/read
 环境要求：Linux、macOS 或 Windows 10/11、Python 3.10 及以上、Python `venv` 模块和 `git`。安装向导会检查 Node.js 24.16+（24.x）、26.1+（26.x）或 27+（25.x 与 26.0 不兼容）、FFmpeg、Playwright/Chromium；缺少 Node.js 时会按系统给出安装引导。
 
 ```bash
-git clone https://github.com/ZJU-REAL/Easel.git
-cd Easel
+git clone https://github.com/SUMIMOTO-JP/sumimoto-creator.git
+cd sumimoto-creator
 bash setup.sh
 ```
 
 Windows 原生安装请在 PowerShell 中执行（不需要 WSL）：
 
 ```powershell
-git clone https://github.com/ZJU-REAL/Easel.git
-cd Easel
+git clone https://github.com/SUMIMOTO-JP/sumimoto-creator.git
+cd sumimoto-creator
 Set-ExecutionPolicy -Scope Process Bypass
 .\setup.ps1
 ```
@@ -403,14 +377,11 @@ Easel 使用独立的 `easel` OpenClaw profile，不会覆盖你本机已有的 
 Easel 的技能体系和工作流受益于许多优秀的开源项目、工具与内容方法论。感谢所有原作者和社区贡献者；
 具体项目、用途和许可信息请查看[完整致谢](docs/ACKNOWLEDGMENTS.md)。
 
-欢迎参与贡献与讨论。有想法、问题或改进建议，欢迎提交 Issue 或 PR；也欢迎扫码加入我们的微信交流群：
-
-<p align="center">
-  <img src="assets/readme/wechat-group.png" width="240" alt="Easel 微信交流群二维码">
-</p>
-<p align="center"><sub>Easel 交流群 · 二维码定期更新，若已失效请通过 Issue 联系我们</sub></p>
+欢迎提交 Issue 或 PR。
 
 ### 🤝 Contributors
+
+以下为上游 Easel 的贡献者：
 
 <table>
   <tr>
@@ -425,12 +396,4 @@ Easel 的技能体系和工作流受益于许多优秀的开源项目、工具�
 
 ## ⚖️ 许可证
 
-[Apache 2.0](LICENSE)
-
-## 🌟 Star 趋势
-
-<p align="center">
-  <a href="https://star-history.com/#ZJU-REAL/Easel&Date">
-    <img src="https://api.star-history.com/svg?repos=ZJU-REAL/Easel&type=Date" width="720" alt="Easel Star History Chart">
-  </a>
-</p>
+[AGPL-3.0](LICENSE)。源自 Easel 的部分原以 Apache-2.0 发布，其许可证全文保留在 [LICENSE-APACHE](LICENSE-APACHE)，详见 [NOTICE](NOTICE)。

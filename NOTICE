@@ -1,0 +1,35 @@
+SUMIMOTO Creator
+Copyright (C) 2026 SUMIMOTO
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License, version 3, as published by
+the Free Software Foundation. See the LICENSE file.
+
+------------------------------------------------------------------------------
+Based on Easel
+
+This product is a modified version of Easel
+(https://github.com/ZJU-REAL/Easel), copyright the Easel authors, originally
+licensed under the Apache License, Version 2.0. The full text of that license
+is kept in LICENSE-APACHE. Files inherited from Easel remain available under
+the Apache License 2.0 from the upstream repository.
+
+SUMIMOTO Creator is maintained independently and is not affiliated with,
+sponsored by, or endorsed by the Easel authors or their institutions.
+
+Changes made by SUMIMOTO (see the git history for details):
+  - Rebranded the web UI as "SUMIMOTO Creator" (name, title, logo).
+  - Added collection (album) options to WeChat Official Account publishing.
+  - CI and Windows/Linux setup fixes.
+  - Replaced the README header and removed upstream institutional logos and
+    community assets.
+
+------------------------------------------------------------------------------
+Third-party components
+
+Bundled skills and vendored code keep their own licenses, stated in each
+directory (for example skills/builtin/gzh-design is AGPL-3.0, and
+skills/builtin/video-production/vendor/video-pipeline-sdk is MIT). See also
+docs/ACKNOWLEDGMENTS.md. Some skills call external tools with their own terms
+(for example Remotion, FFmpeg, edge-tts); obtain the licenses those tools
+require before commercial use.

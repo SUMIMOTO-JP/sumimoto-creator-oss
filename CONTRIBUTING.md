@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢参与 Easel。项目以 Apache-2.0 开源，欢迎 Issue 和 PR。
+感谢参与 SUMIMOTO Creator（基于 Easel）。项目以 AGPL-3.0 开源，欢迎 Issue 和 PR。
 
 ## 反馈 Issue
 

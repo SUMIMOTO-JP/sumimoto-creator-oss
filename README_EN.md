@@ -1,43 +1,17 @@
-<p align="left">
-  <img src="assets/readme/logos/zhejiang_university_horizontal_readme.png#gh-light-mode-only" width="106" align="middle" alt="Zhejiang University">
-  <img src="assets/readme/logos/zhejiang_university_horizontal_dark.png#gh-dark-mode-only" width="106" align="middle" alt="Zhejiang University">
-  &nbsp;&nbsp;&nbsp;
-  <img src="assets/readme/logos/peking_university_horizontal_red.png#gh-light-mode-only" width="98" align="middle" alt="Peking University">
-  <img src="assets/readme/logos/peking_university_horizontal_dark.png#gh-dark-mode-only" width="98" align="middle" alt="Peking University">
-</p>
-
-<p align="center">
-  <img src="assets/readme/brand.png#gh-light-mode-only" width="640" alt="Easel">
-  <img src="assets/readme/brand-dark.png#gh-dark-mode-only" width="640" alt="Easel">
-  <br>
-  <img src="assets/readme/logos/real_lab_horizontal_readme.png" width="74" alt="REAL Lab">&thinsp;&thinsp;<img src="assets/readme/logos/opendcai_lab_horizontal_readme.png#gh-light-mode-only" width="83" alt="OpenDCAI Lab"><img src="assets/readme/logos/opendcai_lab_horizontal_readme_dark.png#gh-dark-mode-only" width="83" alt="OpenDCAI Lab">
-</p>
+<h1 align="center">SUMIMOTO Creator</h1>
 
 <p align="center">
   <a href="README.md">简体中文</a> · <strong>English</strong>
 </p>
 
 <p align="center">
-  Your personal, continuously evolving social media content assistant.<br>
-  Start with an idea, then discover, plan, create, publish, and learn.
+  A content workbench for social media creators<br>
+  Start from one idea, then discover, plan, produce, publish, and review.
 </p>
 
-<p align="center">
-  <a href="https://zju-real.github.io/Easel/"><img src="https://img.shields.io/badge/Easel-Project_Page-F05A3C?style=flat-square&logo=googlechrome&logoColor=white" alt="Easel Project Page"></a>
-  <img src="https://img.shields.io/badge/OpenClaw-powered-111827?style=flat-square" alt="Powered by OpenClaw">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-  <a href="docs/skill-function-mapping.md"><img src="https://img.shields.io/badge/Skills-113-0F9D8A?style=flat-square" alt="113 Skills"></a>
-  <a href="https://github.com/ZJU-REAL/Easel/stargazers"><img src="https://img.shields.io/github/stars/ZJU-REAL/Easel?style=flat-square&color=F6C344" alt="GitHub Stars"></a>
-  <a href="https://github.com/ZJU-REAL/Easel/releases/latest"><img src="https://img.shields.io/github/v/release/ZJU-REAL/Easel?style=flat-square&color=0F9D8A&label=release" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2EA44F?style=flat-square" alt="License: Apache 2.0"></a>
-  <a href="assets/readme/wechat-group.png"><img src="https://img.shields.io/badge/WeChat-Join_Group-07C160?style=flat-square&logo=wechat&logoColor=white" alt="WeChat Group"></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/195527?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-195527" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/195527/daily?language=Python" alt="ZJU-REAL%2FEasel | Trendshift" width="250" height="55"/></a> <a href="https://trendshift.io/repositories/195527?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-195527" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/195527/weekly?language=Python" alt="ZJU-REAL%2FEasel | Trendshift" width="250" height="55"/></a>
-</p>
-
-![Easel product poster](assets/readme/poster.png)
+> **About this project**: SUMIMOTO Creator is a modified version of the open-source project [Easel](https://github.com/ZJU-REAL/Easel) (Apache-2.0, by ZJU-REAL and the original authors). See [NOTICE](NOTICE) for what was changed.
+> It is maintained independently by SUMIMOTO and is not affiliated with or endorsed by the Easel authors or their institutions.
+> “Easel” below refers to the engine and CLI name (`easel`) that this project keeps.
 
 ## 🎨 What Is Easel?
 
@@ -183,8 +157,8 @@ For faster browsing, each cover opens a lightweight preview of up to one minute.
 Requirements: Linux, macOS, or Windows 10/11, Python 3.10+, and Git. The installer checks Node.js 24.16+ (24.x), 26.1+ (26.x), or 27+ (25.x and 26.0 are unsupported), plus FFmpeg and Playwright/Chromium. It provides a platform-specific guide when Node.js is missing.
 
 ```bash
-git clone git@github.com:ZJU-REAL/Easel.git
-cd Easel
+git clone git@github.com:SUMIMOTO-JP/sumimoto-creator.git
+cd sumimoto-creator
 bash setup.sh
 source .venv/bin/activate    # easel is installed in .venv; activate it first (Windows: .venv\Scripts\activate)
 easel web
@@ -196,8 +170,8 @@ easel web
 For native Windows 10/11, run the following in PowerShell; WSL and Bash are not required:
 
 ```powershell
-git clone https://github.com/ZJU-REAL/Easel.git
-cd Easel
+git clone https://github.com/SUMIMOTO-JP/sumimoto-creator.git
+cd sumimoto-creator
 Set-ExecutionPolicy -Scope Process Bypass
 .\setup.ps1
 .\.venv\Scripts\easel.exe doctor
@@ -339,14 +313,11 @@ Ordered by priority — contributions welcome; feel free to claim or add items v
 
 Easel's Skill system and workflows benefit from many excellent open-source projects, tools, and content methodologies. We thank their original authors and contributors. See the [full acknowledgments](docs/ACKNOWLEDGMENTS.md) for projects, usage, and license information.
 
-Contributions and discussion are welcome. If you have ideas, questions, or improvements, feel free to open an Issue or PR — or scan the QR code to join our WeChat group:
-
-<p align="center">
-  <img src="assets/readme/wechat-group.png" width="240" alt="Easel WeChat group QR code">
-</p>
-<p align="center"><sub>Easel WeChat group · the QR code is refreshed periodically; if it has expired, reach us via Issues</sub></p>
+Issues and PRs are welcome.
 
 ### 🤝 Contributors
+
+Contributors to upstream Easel:
 
 <table>
   <tr>
@@ -361,12 +332,4 @@ Contributions and discussion are welcome. If you have ideas, questions, or impro
 
 ## ⚖️ License
 
-[Apache 2.0](LICENSE)
-
-## 🌟 Star History
-
-<p align="center">
-  <a href="https://star-history.com/#ZJU-REAL/Easel&Date">
-    <img src="https://api.star-history.com/svg?repos=ZJU-REAL/Easel&type=Date" width="720" alt="Easel Star History Chart">
-  </a>
-</p>
+[AGPL-3.0](LICENSE). Portions derived from Easel were originally released under Apache-2.0; that license text is kept in [LICENSE-APACHE](LICENSE-APACHE). See [NOTICE](NOTICE).

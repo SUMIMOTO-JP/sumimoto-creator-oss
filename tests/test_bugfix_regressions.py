@@ -530,15 +530,15 @@ def test_doctor_header_prints_under_cp1252_stdout(monkeypatch):
     """Doctor header must print under a cp1252 stdout (Windows console)."""
     import io
 
-        cli = _load(
-    "easel_cli_utf8_fix",
-    Path(__file__).resolve().parents[1] / "easel" / "cli.py",
+    cli = _load(
+        "easel_cli_utf8_fix",
+        Path(__file__).resolve().parents[1] / "easel" / "cli.py",
     )
     buf = io.BytesIO()
     fake = io.TextIOWrapper(buf, encoding="cp1252", errors="strict")
     monkeypatch.setattr(sys, "stdout", fake)
     cli._ensure_utf8_console()
-assert fake.encoding == "utf-8"
-fake.write("Easel \u73af\u5883\u68c0\u67e5\n")
-fake.flush()
-assert buf.getvalue().decode("utf-8") == "Easel \u73af\u5883\u68c0\u67e5\n"
+    assert fake.encoding == "utf-8"
+    fake.write("Easel \u73af\u5883\u68c0\u67e5\n")
+    fake.flush()
+    assert buf.getvalue().decode("utf-8") == "Easel \u73af\u5883\u68c0\u67e5\n"

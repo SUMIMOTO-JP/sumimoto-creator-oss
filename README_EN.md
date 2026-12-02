@@ -157,8 +157,8 @@ For faster browsing, each cover opens a lightweight preview of up to one minute.
 Requirements: Linux, macOS, or Windows 10/11, Python 3.10+, and Git. The installer checks Node.js 24.16+ (24.x), 26.1+ (26.x), or 27+ (25.x and 26.0 are unsupported), plus FFmpeg and Playwright/Chromium. It provides a platform-specific guide when Node.js is missing.
 
 ```bash
-git clone git@github.com:SUMIMOTO-JP/sumimoto-creator.git
-cd sumimoto-creator
+git clone git@github.com:SUMIMOTO-JP/sumimoto-creator-oss.git
+cd sumimoto-creator-oss
 bash setup.sh
 source .venv/bin/activate    # easel is installed in .venv; activate it first (Windows: .venv\Scripts\activate)
 easel web
@@ -170,8 +170,8 @@ easel web
 For native Windows 10/11, run the following in PowerShell; WSL and Bash are not required:
 
 ```powershell
-git clone https://github.com/SUMIMOTO-JP/sumimoto-creator.git
-cd sumimoto-creator
+git clone https://github.com/SUMIMOTO-JP/sumimoto-creator-oss.git
+cd sumimoto-creator-oss
 Set-ExecutionPolicy -Scope Process Bypass
 .\setup.ps1
 .\.venv\Scripts\easel.exe doctor

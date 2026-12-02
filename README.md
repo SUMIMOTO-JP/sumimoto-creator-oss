@@ -178,16 +178,16 @@ README 的品牌图、海报、案例图片和视频统一保存在 `assets/read
 环境要求：Linux、macOS 或 Windows 10/11、Python 3.10 及以上、Python `venv` 模块和 `git`。安装向导会检查 Node.js 24.16+（24.x）、26.1+（26.x）或 27+（25.x 与 26.0 不兼容）、FFmpeg、Playwright/Chromium；缺少 Node.js 时会按系统给出安装引导。
 
 ```bash
-git clone https://github.com/SUMIMOTO-JP/sumimoto-creator.git
-cd sumimoto-creator
+git clone https://github.com/SUMIMOTO-JP/sumimoto-creator-oss.git
+cd sumimoto-creator-oss
 bash setup.sh
 ```
 
 Windows 原生安装请在 PowerShell 中执行（不需要 WSL）：
 
 ```powershell
-git clone https://github.com/SUMIMOTO-JP/sumimoto-creator.git
-cd sumimoto-creator
+git clone https://github.com/SUMIMOTO-JP/sumimoto-creator-oss.git
+cd sumimoto-creator-oss
 Set-ExecutionPolicy -Scope Process Bypass
 .\setup.ps1
 ```
